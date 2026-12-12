@@ -33,6 +33,7 @@
     <div id="result" class="valash"></div>
     <div id="pron" style="color:var(--dim)"></div>
   </div>
+  <p style="color:var(--dim)">翻訳した内容（入力文・出力文・未知語）は、辞書を増やすために自動で記録されます。個人情報は入力しないでください。</p>
   <p>単語そのものを調べたいときは<a href="https://zpdic.ziphil.com/dictionary/valash">ZpDICのValash辞書</a>へ。</p>
 </main>
 <footer class="site">Valash — 2026-12-12 開始 / 単語は今も増殖中</footer>
@@ -100,8 +101,26 @@ function run() {
   el.className = dir === "ja" ? "valash" : "";
   document.getElementById("pron").textContent = r.pron ? "/" + r.pron + "/" : "";
 }
+const LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycbyEaXZv-zessxJx484drqaD6gbALgzQ2vk3YkmzP_H23xfb-_ciz3O7wiqdVtxDo5mBbw/exec";
+let logTimer = null, lastLogged = "";
+function scheduleLog() {
+  if (!LOG_ENDPOINT) return;
+  clearTimeout(logTimer);
+  logTimer = setTimeout(() => {
+    const text = document.getElementById("input").value.trim();
+    if (!text) return;
+    const r = dir === "ja" ? jaToValash(text) : valashToJa(text);
+    const plain = r.html.replace(/<[^>]+>/g, "");
+    const unknown = [...plain.matchAll(/\[\?([^\]]+)\]/g)].map(m => m[1]);
+    const key = dir + "|" + text + "|" + plain;
+    if (key === lastLogged) return;
+    lastLogged = key;
+    fetch(LOG_ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"},
+      body: JSON.stringify({ dir, input: text, output: plain, unknown, at: new Date().toISOString() }) }).catch(() => {});
+  }, 1000);
+}
 document.getElementById("go").addEventListener("click", run);
-document.getElementById("input").addEventListener("input", run);
+document.getElementById("input").addEventListener("input", () => { run(); scheduleLog(); });
 document.getElementById("dir-ja").addEventListener("click", () => { dir = "ja"; run(); });
 document.getElementById("dir-va").addEventListener("click", () => { dir = "va"; run(); });
 </script>
