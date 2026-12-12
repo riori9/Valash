@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valash 公式サイト | 人工言語</title>
+<meta name="description" content="人工言語Valashの公式サイト。子音とアポストロフィ中心の短い綴りで、日常会話をしゃべるための言語です。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="index.html">valash</a>
+  <p class="tagline">人工言語 Valash 公式サイト</p>
+  <nav class="main">
+    <a href="index.html" aria-current="page">ホーム</a>
+    <a href="grammar.html">文法</a>
+    <a href="translate.html">翻訳機</a>
+    <a href="font.html">フォント</a>
+    <a href="diary.html">製作日記</a>
+  </nav>
+</header>
+<main>
+  <h1>Valashとは</h1>
+  <p>Valashは、2026年12月12日に生まれた人工言語です。子音とアポストロフィ（'）を中心にした短い綴りで、カタカナの発音が付きます。難しい文法の暗記よりも、日常の口語をそのまましゃべれることを目指しています。</p>
+  <p>語順は <strong>主語 → 目的語 → 動詞</strong>。助詞はありません。単語は現在 <strong id="word-count">500語以上</strong> あり、今も増え続けています。</p>
+
+  <div class="card">
+    <div class="example">
+      <div class="v">v r'sh r'k</div>
+      <div class="r">v r'sh r'k（ヴィク リシュ リク）</div>
+      <div class="j">俺、飯食う</div>
+    </div>
+    <div class="example">
+      <div class="v">br'z bl'p vash</div>
+      <div class="r">br'z bl'p vash（ブリズ ビィルプ ヴァシュ）</div>
+      <div class="j">友達たちが来る</div>
+    </div>
+    <div class="example">
+      <div class="v">v gl'r fps v'l fl'r</div>
+      <div class="r">v gl'r FPS v'l fl'r（ヴィク グリル FPS ヴィル フリル）</div>
+      <div class="j">俺、最近FPSゲームにハマってる</div>
+    </div>
+  </div>
+
+  <h2>綴りと発音</h2>
+  <p><code>'</code> はイ系の母音を表す印です。<code>sh</code> はシュ／シ、<code>x</code> はクスと読みます。1文字の代名詞は後ろにク／キュが付く読み方になります（<code>v</code> /ヴィク/「私・俺」、<code>z</code> /ズィク/「お前・君」、<code>s</code> /シキュ/「あいつ」）。</p>
+  <p>笑いは <code>(^^)</code> と書きます。しゃべる場合は使用しません。</p>
+
+  <h2>リンク</h2>
+  <ul>
+    <li><a href="https://zpdic.ziphil.com/dictionary/valash">Valash辞書（ZpDIC Online）</a> — 単語・例文・記事はこちら</li>
+    <li><a href="grammar.html">文法解説</a> — 過去・未来・否定・疑問などの作り方</li>
+    <li><a href="translate.html">翻訳機（簡易版）</a> — 日本語⇔Valashの単語置換</li>
+    <li><a href="font.html">専用フォント</a> — Matrix風のValash文字</li>
+    <li><a href="https://note.com/alert_raven2146/n/ne3e0a3ee6dfd">宣伝note「人工言語「Valash」始めました」</a> — 造語依頼も受付中</li>
+  </ul>
+</main>
+<footer class="site">Valash — 2026-12-12 開始 / 単語は今も増殖中</footer>
+<script>
+fetch("assets/dictionary.json").then(r => r.json()).then(d => {
+  document.getElementById("word-count").textContent = d.length + "語以上";
+}).catch(() => {});
+</script>
+</body>
+</html>

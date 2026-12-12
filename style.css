@@ -1,0 +1,85 @@
+@font-face {
+  font-family: "Valash Matrix";
+  src: url(data:font/woff2;base64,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) format("woff2");
+  font-display: swap;
+}
+:root {
+  --bg: #050807;
+  --panel: #0b100d;
+  --bone: #e9e4d0;
+  --dim: #9aa392;
+  --green: #3dff73;
+  --green-dim: #1d7a3d;
+  --line: #223528;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--bone);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  line-height: 1.8;
+}
+a { color: var(--green); }
+header.site {
+  border-bottom: 1px solid var(--line);
+  padding: 1.2rem 1rem 0.8rem;
+  text-align: center;
+}
+.logo {
+  font-family: "Valash Matrix", serif;
+  font-size: clamp(2.6rem, 9vw, 4.5rem);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: var(--bone);
+  text-decoration: none;
+}
+.tagline { color: var(--dim); margin: 0.2rem 0 0.8rem; font-size: 0.95rem; }
+nav.main { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; justify-content: center; }
+nav.main a {
+  color: var(--bone); text-decoration: none; padding: 0.2rem 0.4rem;
+  border-bottom: 2px solid transparent;
+}
+nav.main a:hover, nav.main a[aria-current="page"] { color: var(--green); border-bottom-color: var(--green); }
+main { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.6rem; border-left: 4px solid var(--green); padding-left: 0.6rem; }
+h2 { font-size: 1.25rem; margin-top: 2.2rem; color: var(--bone); }
+h2::before { content: "▸ "; color: var(--green); }
+.valash { font-family: "Valash Matrix", serif; letter-spacing: 0.04em; }
+.big-valash { font-family: "Valash Matrix", serif; font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.4; }
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0;
+}
+.example { margin: 0.9rem 0; }
+.example .v { font-family: "Valash Matrix", serif; font-size: 1.7rem; line-height: 1.5; }
+.example .r { color: var(--dim); font-family: ui-monospace, monospace; font-size: 0.9rem; }
+.example .j { color: var(--bone); }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid var(--line); padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--panel); color: var(--green); font-weight: 600; }
+td.w { font-family: ui-monospace, monospace; white-space: nowrap; }
+code { font-family: ui-monospace, monospace; color: var(--green); }
+img.specimen { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.btn {
+  display: inline-block; background: var(--green-dim); color: #fff;
+  padding: 0.5rem 1.1rem; border-radius: 6px; text-decoration: none; margin: 0.3rem 0.3rem 0.3rem 0;
+}
+.btn:hover { background: var(--green); color: #04150a; }
+textarea {
+  width: 100%; min-height: 6rem; background: var(--panel); color: var(--bone);
+  border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; font-size: 1.05rem;
+}
+button {
+  background: var(--green-dim); color: #fff; border: 0; border-radius: 6px;
+  padding: 0.5rem 1.1rem; font-size: 1rem; cursor: pointer; margin: 0.4rem 0.3rem 0.4rem 0;
+}
+button:hover { background: var(--green); color: #04150a; }
+#result { font-size: 1.3rem; min-height: 2.4rem; }
+#result .unknown { color: #ff7a7a; }
+.diary-entry { border-left: 2px solid var(--green-dim); padding-left: 1rem; margin: 1.4rem 0; }
+.diary-entry .date { color: var(--green); font-family: ui-monospace, monospace; }
+footer.site {
+  border-top: 1px solid var(--line); color: var(--dim);
+  text-align: center; padding: 1.2rem 1rem 2rem; font-size: 0.9rem;
+}

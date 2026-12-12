@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文法 | Valash 公式サイト</title>
+<meta name="description" content="人工言語Valashの文法。語順は主語→目的語→動詞。過去・未来・否定・疑問は決まった語を足すだけ。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="index.html">valash</a>
+  <p class="tagline">人工言語 Valash 公式サイト</p>
+  <nav class="main">
+    <a href="index.html">ホーム</a>
+    <a href="grammar.html" aria-current="page">文法</a>
+    <a href="translate.html">翻訳機</a>
+    <a href="font.html">フォント</a>
+    <a href="diary.html">製作日記</a>
+  </nav>
+</header>
+<main>
+  <h1>文法</h1>
+  <p>Valashの文法は「決まった語を決まった位置に足す」だけです。動詞の活用はありません。</p>
+
+  <h2>語順</h2>
+  <p><strong>主語 → 目的語 → 動詞</strong> の順に並べます。助詞は使いません。形容詞と数詞は名詞の前に置きます。</p>
+  <div class="card">
+    <div class="example"><div class="r">v z'l</div><div class="j">俺寝るわ</div></div>
+    <div class="example"><div class="r">v r'sh r'k</div><div class="j">俺、飯食う</div></div>
+    <div class="example"><div class="r">n's v'l</div><div class="j">新しいゲーム</div></div>
+  </div>
+
+  <h2>時間・否定・疑問</h2>
+  <table>
+    <tr><th>意味</th><th>語</th><th>位置</th><th>例</th></tr>
+    <tr><td>過去</td><td class="w">kl's /キルス/</td><td>動詞の後</td><td class="w">v r'sh r'k kl's（俺、飯食った）</td></tr>
+    <tr><td>未来・予定</td><td class="w">zr'sh /ズィルシュ/</td><td>動詞の後</td><td class="w">v d'sh k'v kr'v zr'sh（俺、明日学校行く予定）</td></tr>
+    <tr><td>否定</td><td class="w">nr's /ニルス/</td><td>動詞の前</td><td class="w">v r'sh nr's r'k（俺、飯食わない）</td></tr>
+    <tr><td>疑問</td><td class="w">kr'sh /クルシュ/</td><td>文末</td><td class="w">z v'l br'k kr'sh（お前、ゲームで遊ぶか）</td></tr>
+    <tr><td>できる</td><td class="w">tr'n /トゥリン/</td><td>動詞の後</td><td class="w">v v'l mr'sh tr'n（俺、ゲームに勝てる）</td></tr>
+    <tr><td>したい</td><td class="w">tr'd /トゥリド/</td><td>動詞の後</td><td class="w">v r'sh r'k tr'd（俺、飯食いたい）</td></tr>
+  </table>
+
+  <h2>名詞まわり</h2>
+  <table>
+    <tr><th>意味</th><th>語</th><th>位置</th><th>例</th></tr>
+    <tr><td>複数</td><td class="w">bl'p /ビィルプ/</td><td>名詞の後</td><td class="w">br'z bl'p（友達たち）</td></tr>
+    <tr><td>所有</td><td class="w">st'p /スティプ/</td><td>持ち主と物の間</td><td class="w">v st'p h'sh（私の家）</td></tr>
+    <tr><td>もっと</td><td class="w">dr'f /ドゥルフ/</td><td>形容詞の前</td><td class="w">dr'f mr'm（もっと簡単）</td></tr>
+  </table>
+
+  <h2>文をつなぐ語</h2>
+  <table>
+    <tr><th>意味</th><th>語</th><th>位置</th></tr>
+    <tr><td>もし</td><td class="w">zr'p /ズィルプ/</td><td>文頭</td></tr>
+    <tr><td>なぜなら</td><td class="w">tr'p /トゥルプ/</td><td>理由の文の前</td></tr>
+    <tr><td>かもしれない</td><td class="w">fr'p /フィルプ/</td><td>文末</td></tr>
+  </table>
+  <div class="card">
+    <div class="example"><div class="r">d'sh r'l vash fr'p</div><div class="j">明日、雨かもしれない</div></div>
+  </div>
+
+  <h2>日付</h2>
+  <p>「年 月 日」の順で、数字はアラビア数字を使います。</p>
+  <div class="card">
+    <div class="example"><div class="r">2026 tl's 12 ls'v 11 dr's</div><div class="j">2026年12月11日</div></div>
+  </div>
+
+  <h2>その他</h2>
+  <ul>
+    <li>笑いは <code>(^^)</code> と書きます。しゃべる場合は使用しません。</li>
+    <li>発音が同じ・酷似する単語は作らない方針です（b/vの違いだけの組も避けます）。</li>
+    <li>単語の一覧は<a href="https://zpdic.ziphil.com/dictionary/valash">ZpDICのValash辞書</a>へ。</li>
+  </ul>
+</main>
+<footer class="site">Valash — 2026-12-12 開始 / 単語は今も増殖中</footer>
+</body>
+</html>

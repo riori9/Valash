@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>翻訳機 | Valash 公式サイト</title>
+<meta name="description" content="日本語⇔Valashの簡易翻訳機。辞書データを使った単語置換です。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="index.html">valash</a>
+  <p class="tagline">人工言語 Valash 公式サイト</p>
+  <nav class="main">
+    <a href="index.html">ホーム</a>
+    <a href="grammar.html">文法</a>
+    <a href="translate.html" aria-current="page">翻訳機</a>
+    <a href="font.html">フォント</a>
+    <a href="diary.html">製作日記</a>
+  </nav>
+</header>
+<main>
+  <h1>翻訳機（簡易版）</h1>
+  <p>辞書データ（<span id="word-count">500語以上</span>）を使った単語置換の簡易翻訳です。語順の組み替えまではしないので、Valashの語順（主語→目的語→動詞）を意識して入力するときれいに訳せます。未知語は <span style="color:#ff7a7a">[?語]</span> と表示されます。</p>
+
+  <p>
+    <button id="dir-ja" type="button">日本語 → Valash</button>
+    <button id="dir-va" type="button">Valash → 日本語</button>
+  </p>
+  <textarea id="input" placeholder="例: 俺 飯 食う / v r'sh r'k"></textarea>
+  <p><button id="go" type="button">翻訳する</button></p>
+  <div class="card">
+    <div id="result" class="valash"></div>
+    <div id="pron" style="color:var(--dim)"></div>
+  </div>
+  <p>単語そのものを調べたいときは<a href="https://zpdic.ziphil.com/dictionary/valash">ZpDICのValash辞書</a>へ。</p>
+</main>
+<footer class="site">Valash — 2026-12-12 開始 / 単語は今も増殖中</footer>
+<script>
+let dict = [], jaMap = new Map(), vaMap = new Map(), dir = "ja";
+fetch("assets/dictionary.json").then(r => r.json()).then(d => {
+  dict = d;
+  document.getElementById("word-count").textContent = d.length + "語";
+  for (const e of d) {
+    vaMap.set(e.w.toLowerCase(), e);
+    for (const alias of e.ja.split("/")) {
+      const a = alias.trim();
+      if (a && !jaMap.has(a)) jaMap.set(a, e);
+    }
+  }
+}).catch(() => {
+  document.getElementById("result").textContent = "辞書データを読み込めませんでした";
+});
+const aliases = () => [...jaMap.keys()].sort((a, b) => b.length - a.length);
+function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function jaToValash(text) {
+  const keys = aliases();
+  const out = [], pron = [];
+  let rest = text.replace(/[、。,.!！?？\s]+/g, " ").trim();
+  // 空白区切りの語ごとに最長一致、それ以外は全体から最長一致で拾う
+  const chunks = rest.split(" ").filter(Boolean);
+  for (const chunk of chunks) {
+    let s = chunk;
+    while (s.length) {
+      const hit = keys.find(k => s.startsWith(k));
+      if (hit) {
+        const e = jaMap.get(hit);
+        out.push(esc(e.w)); pron.push(e.p);
+        s = s.slice(hit.length);
+      } else if (/^[A-Za-z0-9]+/.test(s)) {
+        const m = s.match(/^[A-Za-z0-9]+/)[0];
+        out.push(esc(m)); pron.push(m);
+        s = s.slice(m.length);
+      } else if ("はがをにへでとも".includes(s[0])) {
+        s = s.slice(1); // 助詞は落とす
+      } else {
+        out.push('<span class="unknown">[?' + esc(s[0]) + "]</span>");
+        pron.push("?");
+        s = s.slice(1);
+      }
+    }
+  }
+  return { html: out.join(" "), pron: pron.join(" ") };
+}
+function valashToJa(text) {
+  const out = [], pron = [];
+  for (const tok of text.trim().split(/\s+/).filter(Boolean)) {
+    const e = vaMap.get(tok.toLowerCase());
+    if (e) { out.push(esc(e.ja.split("/")[0])); pron.push(e.p); }
+    else if (/^[A-Za-z0-9]+$/.test(tok)) { out.push(esc(tok)); pron.push(tok); }
+    else { out.push('<span class="unknown">[?' + esc(tok) + "]</span>"); pron.push("?"); }
+  }
+  return { html: out.join(" "), pron: pron.join(" ") };
+}
+function run() {
+  const text = document.getElementById("input").value;
+  const r = dir === "ja" ? jaToValash(text) : valashToJa(text);
+  const el = document.getElementById("result");
+  el.innerHTML = r.html;
+  el.className = dir === "ja" ? "valash" : "";
+  document.getElementById("pron").textContent = r.pron ? "/" + r.pron + "/" : "";
+}
+document.getElementById("go").addEventListener("click", run);
+document.getElementById("input").addEventListener("input", run);
+document.getElementById("dir-ja").addEventListener("click", () => { dir = "ja"; run(); });
+document.getElementById("dir-va").addEventListener("click", () => { dir = "va"; run(); });
+</script>
+</body>
+</html>
