@@ -62,6 +62,7 @@ function tokenizeJa(s, keys) {
     const hit = keys.find(k => s.startsWith(k));
     if (hit) { const e = jaMap.get(hit); toks.push({w: e.w, p: e.p, ja: hit}); s = s.slice(hit.length); }
     else if (/^[A-Za-z0-9]+/.test(s)) { const m = s.match(/^[A-Za-z0-9]+/)[0]; toks.push({w: m, p: m, ja: m}); s = s.slice(m.length); }
+    else if (s.startsWith("たち")) { toks.push({w: "bl'p", p: "ビィルプ", ja: "たち"}); s = s.slice(2); }
     else if (s.startsWith("の")) { toks.push({w: "st'p", p: "スティプ", ja: "の"}); s = s.slice(1); }
     else if ("はがをにへでとも".includes(s[0])) { s = s.slice(1); }
     else { const m = s.match(/^[\u3040-\u309f]+|^[\u30a0-\u30ff]+|^[\u4e00-\u9fff]+|^./)[0];
@@ -85,8 +86,9 @@ function jaToValash(text) {
     let neg = false;
     if (/(ない|なかった|ません|じゃない|ではない)$/.test(clause)) { neg = true; clause = clause.replace(/(なかった|ない|ません|じゃない|ではない)$/, ""); }
     if (/(した|だった|ました|た)$/.test(clause)) { suffix.push(["kl's","キルス"]); clause = clause.replace(/(した|だった|ました|た)$/, ""); }
-    clause = clause.replace(/(てるんだ|てんだ|てるん|てる|ている|んだ|のだ|だ|です|ます|よ|ね|な|わ|ぞ|さ)$/, "");
-    clause = clause.replace(/たち/g, " bl'p ");
+    clause = clause.replace(/(てるんだ|てんだ|てるん|てる|ている|んだ|のだ|だ|です|ます|よ|ね|な|わ|ぞ|さ|か)$/, "");
+    clause = clause.replace(/(べて|いて|して|って|んで)$/, m => m.slice(0,-1));
+    
     const toks = tokenizeJa(clause, keys);
     if (neg && toks.length) toks.splice(toks.length - 1, 0, {w: "nr's", p: "ニルス", ja: "否定"});
     for (const tk of toks) { out.push(tk.unknown ? '<span class="unknown">' + esc(tk.w) + "</span>" : esc(tk.w)); pron.push(tk.p); }
