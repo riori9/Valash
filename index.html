@@ -18,6 +18,7 @@
     <a href="translate.html">翻訳機</a>
     <a href="font.html">フォント</a>
     <a href="diary.html">製作日記</a>
+    <a href="request.html">造語依頼</a>
   </nav>
 </header>
 <main>
@@ -56,36 +57,13 @@
     <li><a href="https://note.com/alert_raven2146/n/ne3e0a3ee6dfd">宣伝note「人工言語「Valash」始めました」</a> — 造語依頼も受付中</li>
   </ul>
   <h2>造語依頼</h2>
-  <p>「この言葉がValashにほしい」という依頼を受け付けています。送られた言葉は記録され、内容を確認して造語を検討します。採用されるとは限りません（個人情報は入力しないでください）。</p>
-  <div class="card">
-    <label>ほしい言葉（日本語）<br><input id="req-word" type="text" placeholder="例: 夕焼け" style="width:100%;padding:.5em"></label><br><br>
-    <label>意味・使い方の補足（任意）<br><input id="req-note" type="text" placeholder="例: 空が赤くなるやつ" style="width:100%;padding:.5em"></label><br><br>
-    <button id="req-send" type="button">依頼する</button>
-    <span id="req-status"></span>
-  </div>
+  <p>ほしい言葉のリクエストは<a href="request.html">造語依頼ページ</a>からどうぞ。綴りや発音の希望も指定できます。採用されるとは限りません。</p>
 </main>
 <footer class="site">Valash — 2026-12-12 開始 / 単語は今も増殖中</footer>
 <script>
 fetch("assets/dictionary.json").then(r => r.json()).then(d => {
   document.getElementById("word-count").textContent = d.length + "語以上";
 }).catch(() => {});
-</script>
-<script>
-document.getElementById("req-send").addEventListener("click", function () {
-  var word = document.getElementById("req-word").value.trim();
-  var note = document.getElementById("req-note").value.trim();
-  var status = document.getElementById("req-status");
-  if (!word) { status.textContent = "言葉を入力してください"; return; }
-  status.textContent = "送信中…";
-  fetch("https://script.google.com/macros/s/AKfycbyEaXZv-zessxJx484drqaD6gbALgzQ2vk3YkmzP_H23xfb-_ciz3O7wiqdVtxDo5mBbw/exec", {
-    method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"},
-    body: JSON.stringify({dir: "request", input: word + (note ? "（" + note + "）" : ""), output: "", unknown: [word], at: new Date().toISOString()})
-  }).then(function () {
-    status.textContent = "依頼を受け付けました。ありがとう！";
-    document.getElementById("req-word").value = "";
-    document.getElementById("req-note").value = "";
-  }).catch(function () { status.textContent = "送信に失敗しました"; });
-});
 </script>
 </body>
 </html>
